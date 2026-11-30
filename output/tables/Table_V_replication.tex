@@ -1,0 +1,33 @@
+\begin{table}
+\centering
+\begin{talltblr}[         %% tabularray outer open
+caption={Replication of Table V - Angrist and Krueger (1991)},
+]                     %% tabularray outer close
+{                     %% tabularray inner open
+colspec={Q[]Q[]Q[]Q[]Q[]Q[]Q[]Q[]Q[]},
+hline{2}={1-9}{solid, black, 0.05em},
+hline{14}={1-9}{solid, black, 0.05em},
+hline{1}={1-9}{solid, black, 0.08em},
+hline{18}={1-9}{solid, black, 0.08em},
+column{2-9}={}{halign=c},
+column{1}={}{halign=l},
+}                     %% tabularray inner close
+& (1) OLS & (2) TSLS & (3) OLS & (4) TSLS & (5) OLS & (6) TSLS & (7) OLS & (8) TSLS \\
+Years of education & \num{0.0711} & \num{0.0891} & \num{0.0711} & \num{0.0760} & \num{0.0632} & \num{0.0806} & \num{0.0632} & \num{0.0600} \\
+& (\num{0.0003}) & (\num{0.0161}) & (\num{0.0003}) & (\num{0.0290}) & (\num{0.0003}) & (\num{0.0164}) & (\num{0.0003}) & (\num{0.0290}) \\
+Race (1 = black) &  &  &  &  & \num{-0.2575} & \num{-0.2302} & \num{-0.2575} & \num{-0.2626} \\
+&  &  &  &  & (\num{0.0040}) & (\num{0.0261}) & (\num{0.0040}) & (\num{0.0458}) \\
+SMSA (1 = center city) &  &  &  &  & \num{0.1763} & \num{0.1581} & \num{0.1763} & \num{0.1797} \\
+&  &  &  &  & (\num{0.0029}) & (\num{0.0174}) & (\num{0.0029}) & (\num{0.0305}) \\
+Married (1 = married) &  &  &  &  & \num{0.2479} & \num{0.2440} & \num{0.2479} & \num{0.2486} \\
+&  &  &  &  & (\num{0.0032}) & (\num{0.0049}) & (\num{0.0032}) & (\num{0.0073}) \\
+Age &  &  & \num{-0.0772} & \num{-0.0801} &  &  & \num{-0.0760} & \num{-0.0741} \\
+&  &  & (\num{0.0621}) & (\num{0.0645}) &  &  & (\num{0.0604}) & (\num{0.0626}) \\
+Age-squared &  &  & \num{0.0008} & \num{0.0008} &  &  & \num{0.0008} & \num{0.0007} \\
+&  &  & (\num{0.0007}) & (\num{0.0007}) &  &  & (\num{0.0007}) & (\num{0.0007}) \\
+Num.Obs. & \num{329509} & \num{329509} & \num{329509} & \num{329509} & \num{329509} & \num{329509} & \num{329509} & \num{329509} \\
+Year-of-birth dummies & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes \\
+Region-of-residence dummies & No & No & No & No & Yes & Yes & Yes & Yes \\
+Chi-squared [df] &  & 25.4 [29] &  & 23.1 [27] &  & 22.5 [29] &  & 19.6 [27] \\
+\end{talltblr}
+\end{table}

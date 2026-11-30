@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Alternative instruments and estimators}
+\label{tab:alternative-iv}
+\begin{tabular}{lrrr}
+\hline
+ & 30 instruments & 3 instruments & 1 instrument \\
+\hline
+OLS & 0.0711 & 0.0711 & 0.0711 \\
+2SLS & 0.0891 & 0.1053 & 0.1049 \\
+HC1 SE (2SLS) & 0.0162 & 0.0201 & 0.0246 \\
+Conventional 2SLS SE & 0.0161 & 0.0201 & 0.0246 \\
+LIML & 0.0929 & 0.1064 & 0.1049 \\
+95\% CI lower & 0.0573 & 0.0658 & 0.0565 \\
+95\% CI upper & 0.1209 & 0.1447 & 0.1532 \\
+First-stage $F$-statistic & 4.9071 & 32.2692 & 64.6651 \\
+Year-of-birth fixed effects & Yes & Yes & Yes \\
+Observations & 329509 & 329509 & 329509 \\
+\hline
+\end{tabular}
+\par\smallskip\footnotesize Notes: Dependent variable: log weekly earnings. Confidence intervals use HC1 standard errors and are not weak-IV robust.
+\end{table}
