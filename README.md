@@ -46,7 +46,7 @@ and 1940–1949 birth cohorts.
     │   ├── 01_data_cleaning.R
     │   ├── 02_replication.R
     │   ├── 03_figures.R
-    │   ├── 04_robustness.R
+    │   ├── 04_robustness_tex.R
     │   └── 05_Master.R
     ├── output/
     │   ├── tables/
@@ -115,7 +115,7 @@ year and quarter of birth.
 
 Both figures are exported in PNG and PDF format.
 
-### 04_robustness.R
+### 04_robustness_tex.R
 
 Runs robustness checks and extensions using the same sample as Table V
 (men born in 1930–1939 from the 1980 Census).
