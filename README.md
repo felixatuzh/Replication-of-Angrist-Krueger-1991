@@ -87,7 +87,7 @@ Run the master script, which runs the 4 individual scripts:
 01_data_cleaning.R
 02_replication.R
 03_figures.R
-04_robustness.R
+04_robustness_tex.R
 
 Collinearity warnings in columns (4) and (8) are
 expected due to the inclusion of age controls.
@@ -156,7 +156,7 @@ documents noted above in their relevant locations.
 
 ### 7.1. R script and implementation
 
-`04_robustness.R` is standalone and uses the Table V sample (1980 Census, 1930–1939 birth cohorts, 329,509 observations). It requires ivreg and independently defines the original IV specifications. It estimates OLS, 2SLS and LIML, computes conventional and HC1 standard errors, extracts ivreg first-stage diagnostics, and tests whether quarter of birth predicts race conditional on birth year.
+`04_robustness_tex.R` is standalone and uses the Table V sample (1980 Census, 1930–1939 birth cohorts, 329,509 observations). It requires ivreg and independently defines the original IV specifications. It estimates OLS, 2SLS and LIML, computes conventional and HC1 standard errors, extracts ivreg first-stage diagnostics, and tests whether quarter of birth predicts race conditional on birth year.
 
 Open the script in RStudio and click Source. If prompted, select `AK1991_clean.rds`. Outputs (`robustness_results.csv`, `race_balance.csv`, `Robustness_checks.html`, `alternative_instruments.tex`, `first_stage_diagnostics.tex`, and `race_balance.tex`) are generated in the folder `PS3_robustness_output` next to the selected dataset. No other R script is required.
 
