@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Does an extra year in school raise earnings? Explore Angrist and Krueger's birth-quarter study through an interactive chart, a dynamic results table, and three practice questions.">
+<meta name="theme-color" content="#152f42">
+<title>What is a year of school worth? · An interactive replication</title>
+<link rel="stylesheet" href="assets/styles.css">
+<script src="assets/data.js" defer></script><script src="assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="nav-wrap"><a class="brand" href="#"><span class="brand-mark" aria-hidden="true">e<span>∕</span>e</span> Education &amp; earnings</a><nav aria-label="Main navigation"><a href="#birth">Birth timing</a><a href="#earnings">Earnings</a><a href="#questions">Test yourself</a><a class="nav-source" href="https://github.com/felixatuzh/Replication-of-Angrist-Krueger-1991">Code &amp; data</a></nav></div></header>
+<main id="main">
+<section class="hero container" aria-labelledby="hero-title">
+<div class="hero-copy"><p class="eyebrow">An interactive economics study · Angrist &amp; Krueger, 1991</p><h1>What is a year<br>of school <em>worth?</em></h1><p class="hero-deck">More education. Higher earnings. But how much of the difference is actually caused by staying in school?</p><a class="button primary" href="#birth">Explore the evidence</a><p class="hero-meta">US Census, 1980 <span aria-hidden="true">/</span> 329,509 men <span aria-hidden="true">/</span> Born 1930–1939</p></div>
+<aside class="summary-box" aria-labelledby="summary-title"><div class="summary-top"><span class="small-label">The paper, in plain English</span><span class="paper-tag">QJE · 1991</span></div><h2 id="summary-title">A birth date became<br>a research tool.</h2><p>School-entry rules and legal leaving ages meant some children could leave school after completing fewer years than others—partly because of when they were born.</p><dl><div><dt>The question</dt><dd>Does staying in school longer increase weekly earnings?</dd></div><div><dt>The finding</dt><dd>Estimates suggest roughly 6–9% higher weekly earnings per extra year. The exact size depends on the comparison.</dd></div><div><dt>The catch</dt><dd>A positive estimate is not proof. The birth-date comparison needs assumptions that deserve scrutiny.</dd></div></dl></aside>
+</section>
+<section class="mechanism" aria-labelledby="mechanism-title"><div class="container mechanism-inner"><div><p class="eyebrow">The idea behind the comparison</p><h2 id="mechanism-title">Same year.<br>Different school clocks.</h2></div><div class="mechanism-text"><p>Imagine two children born in the same year who enter school at different ages. If both can legally leave at the same minimum age, they may complete different amounts of schooling.</p><p>Researchers use this schooling difference to study earnings. For the comparison to identify an effect of education, birth timing must not influence earnings through another route.</p><a href="#limitations">Understand the assumptions</a></div></div></section>
+<section class="container explore-section" id="birth" aria-labelledby="birth-title"><div class="section-heading"><div><p class="eyebrow">Explore schooling · Figure I</p><h2 id="birth-title">Can a birthday shape<br>time spent in school?</h2></div><p>Start with the pattern. Pick birth years and quarters, then inspect individual points to see the average schooling behind them.</p></div>
+<div class="explorer chart-explorer"><div class="control-bar"><div class="year-controls"><label for="year-start">Born from<select id="year-start"></select></label><span class="range-word">to</span><label for="year-end">Born through<select id="year-end"></select></label></div><fieldset class="quarter-controls"><legend>Show birth quarters</legend><label class="q1"><input type="checkbox" value="1" checked><span>Q1</span></label><label class="q2"><input type="checkbox" value="2" checked><span>Q2</span></label><label class="q3"><input type="checkbox" value="3" checked><span>Q3</span></label><label class="q4"><input type="checkbox" value="4" checked><span>Q4</span></label></fieldset><button type="button" class="reset-button" id="reset-chart">Reset chart</button></div>
+<div class="chart-title"><h3>Average years of completed education</h3><p>A fixed vertical scale keeps selections comparable.</p></div><div class="chart-scroll" tabindex="0" role="region" aria-label="Interactive schooling chart; scroll horizontally on small screens"><svg id="education-chart" viewBox="0 0 940 390" role="group" aria-label="Average completed schooling by birth year and quarter"></svg></div>
+<div class="chart-footer"><p id="chart-detail" aria-live="polite">Hover, tap, or focus a point to inspect it.</p><p id="chart-count"></p></div>
+<details class="data-disclosure"><summary>Read the selected chart data as a table</summary><div class="table-scroll"><table><caption class="sr-only">Selected birth-quarter groups</caption><thead><tr><th scope="col">Birth year</th><th scope="col">Quarter</th><th scope="col">Schooling (years)</th><th scope="col">People</th></tr></thead><tbody id="chart-data"></tbody></table></div></details>
+</div>
+<div class="under-chart"><p><strong>What to notice.</strong> Schooling generally rises across birth years. Within many years, men born in the first quarter have less schooling than men born later.</p><p class="source-note">Q1: Jan–Mar · Q2: Apr–Jun · Q3: Jul–Sep · Q4: Oct–Dec. Positive-earnings sample, 1980 Census. Data from our Figure I replication. Changing this chart does not change the earnings sample below.</p></div>
+</section>
+<section class="earnings-band" id="earnings" aria-labelledby="earnings-title"><div class="container"><div class="section-heading"><div><p class="eyebrow">Explore earnings · Table V</p><h2 id="earnings-title">An extra year.<br>How much more pay?</h2></div><p>Compare two ways of estimating the relationship. Switch on adjustments to see how the answer changes when other differences are taken into account.</p></div>
+<div class="explorer"><div class="earnings-controls"><fieldset><legend>What else should the comparison account for?</legend><label class="switch-label"><input id="age-control" type="checkbox"><span>Differences in age</span></label><label class="switch-label"><input id="additional-control" type="checkbox"><span>Personal characteristics &amp; region</span></label></fieldset><label class="technical-toggle"><input id="technical-control" type="checkbox"> Show technical details</label></div>
+<div class="table-scroll"><table class="earnings-table"><caption class="sr-only">Schooling and weekly earnings: selected Table V specifications</caption><thead><tr><th scope="col">One additional year of education</th><th scope="col"><span class="method-title">Compare people</span><span class="method-subtitle">OLS estimate</span></th><th scope="col"><span class="method-title">Use birth timing</span><span class="method-subtitle">2SLS estimate</span></th></tr></thead><tbody id="earnings-results"></tbody></table></div>
+<p class="result-callout" id="earnings-interpretation" aria-live="polite"></p><div class="methods"><div><h3>Compare people <span>OLS</span></h3><p>Compare earnings across people with different amounts of education. Ability or family background may help explain both their schooling and their pay.</p></div><div><h3>Use birth timing <span>2SLS</span></h3><p>Use schooling differences predicted by birth timing. This can help address those other factors, but only if birth timing is a valid research tool.</p></div></div>
+<details class="data-disclosure"><summary>How to read these numbers</summary><p>Earnings percentages use the exact conversion <code>100 × (exp(coefficient) − 1)</code>. The report also uses the common approximation <code>100 × coefficient</code>, so its baseline 8.9% corresponds to 9.3% here. The displayed 95% ranges transform coefficient ± 1.96 conventional standard errors. They describe statistical uncertainty under standard assumptions; they do not correct for weak instruments or invalid birth timing.</p><p>All eight original specifications include birth-year indicators. Age adjustments include age and age squared. The additional adjustments include race, marital status, central-city residence, and region. These switches select precomputed regressions; they do not run new regressions in the browser.</p></details>
+<p class="source-note panel-source">Source: own replication of Angrist &amp; Krueger (1991), Table V; 329,509 men born 1930–1939, observed in 1980. The original unrounded replication estimates and standard errors are preserved.</p>
+</div></div></section>
+<section class="container limits-section" id="limitations" aria-labelledby="limits-title"><div class="section-heading"><div><p class="eyebrow">Read the evidence carefully</p><h2 id="limits-title">A pattern is a clue.<br>It is not a verdict.</h2></div><p>Our replication reproduces the results closely. That tells us the calculations are reproducible—not that every assumption is true.</p></div><div class="limitations-grid"><article><span class="issue-tag">A weak signal</span><h3>Birth timing explains only a little schooling.</h3><p>First-stage F-statistics range from 1.56 to 4.91 in the four original IV models. These low values raise concerns about weak identification and conventional confidence ranges.</p></article><article><span class="issue-tag">Other routes to earnings</span><h3>Age and background still matter.</h3><p>Birth quarter also determines age. Our balance test finds an association with race after accounting for birth year (p = 0.0012). Neither point alone proves invalidity, but both deserve attention.</p></article><article><span class="issue-tag">A different specification</span><h3>The estimated size can change.</h3><p>Using three quarter indicators or one first-quarter indicator raises first-stage F-statistics to 32.27 and 64.67, and gives coefficients near 0.105—about 10.5% using the report’s approximation. Stronger prediction does not establish validity.</p></article></div><p class="takeaway"><strong>Our takeaway:</strong> the positive schooling estimate survives the extensions, but its precise causal interpretation remains uncertain.</p></section>
+<section class="practice-band" id="questions" aria-labelledby="questions-title"><div class="container"><div class="section-heading"><div><p class="eyebrow">Three exam-style questions</p><h2 id="questions-title">Now make the<br>argument yourself.</h2></div><p>Work through the questions before revealing the suggested answers. Each asks a little more of the evidence.</p></div><div class="question-list"><style>#questions .hide-label{display:none}#questions details[open] .show-label{display:none}#questions details[open] .hide-label{display:inline}</style>
+<article class="question"><div class="question-level">Comparison <span>Foundation</span></div><h3>
+                1. Why compare men born in the same year?
+            </h3><div style="grid-column:2;font-size:.9rem;color:var(--muted)">
+
+            <p>
+                Display only Q1 and Q4 for 1930–1939
+                in Figure I. Which group generally
+                completed more years of schooling?
+            </p>
+
+            <p>
+                A student compares individuals born in Q1
+                of 1930 with individuals born in Q4 of
+                1939 to measure the quarter-of-birth gap.
+                Explain why this comparison is misleading.
+            </p>
+
+            </div><details><summary><span class="show-label">Show Answer</span><span class="hide-label">Hide Answer</span></summary><div class="answer" style="display:grid;gap:.75rem">
+
+                <p>
+                    Men born in Q4 generally completed
+                    more years of schooling than men born
+                    in Q1 of the same year.
+                </p>
+
+                <p>
+                    However, average educational attainment
+                    also increased across birth years.
+                    Comparing the two endpoints mixes
+                    this upward trend with the
+                    quarter-of-birth gap and makes the
+                    difference appear larger.
+                </p>
+
+                <p>
+                    A more appropriate comparison would
+                    be to compare Q4 with Q1 separately
+                    within each birth year.
+                </p>
+
+                <p>
+                    This is also why the regressions in
+                    Table V control for year of birth.
+                </p>
+
+                <p>
+                    The observed pattern supports the
+                    <strong>relevance condition</strong>
+                    of the instrumental variable.
+                    However, the figure alone does not
+                    establish that education causes
+                    higher earnings.
+                </p>
+
+            </div></details></article>
+<article class="question"><div class="question-level">Interpretation <span>Intermediate</span></div><h3>
+                2. How precise is the estimated payoff
+                to schooling?
+            </h3><div style="grid-column:2;font-size:.9rem;color:var(--muted)">
+
+            <p>
+                Consider Table V with both optional
+                controls unchecked. The OLS coefficient
+                is 0.0711, with a standard error of
+                0.0003, while the 2SLS coefficient is
+                0.0891, with a standard error of 0.0161.
+                Weekly earnings are measured in logarithms.
+            </p>
+
+            <p>
+                <strong>a)</strong>
+                Interpret both coefficients in terms
+                of the percentage change in weekly
+                earnings associated with one additional
+                year of schooling.
+            </p>
+
+            <p>
+                <strong>b)</strong>
+                Construct a 95% confidence interval
+                for the 2SLS coefficient.
+                Does it contain the OLS estimate?
+            </p>
+
+            <p>
+                <strong>c)</strong>
+                Does the larger 2SLS estimate establish
+                that OLS underestimates the causal
+                return to education? Explain.
+            </p>
+
+            </div><details><summary><span class="show-label">Show Answer</span><span class="hide-label">Hide Answer</span></summary><div class="answer" style="display:grid;gap:.75rem">
+
+                <p>
+                    <strong>a) Interpretation</strong>
+                </p>
+
+                <p>
+                    Since weekly earnings are measured
+                    in logarithms, the exact percentage
+                    change is calculated using the
+                    following formula.
+                </p>
+
+                <p>
+                    Percentage change =
+                    100 × (e<sup>β</sup> − 1)
+                </p>
+
+                <p>
+                    <strong>OLS</strong>
+                </p>
+
+                <p>
+                    100 × (e<sup>0.0711</sup> − 1)
+                    ≈ 7.4%
+                </p>
+
+                <p>
+                    One additional year of schooling
+                    is associated with approximately
+                    <strong>7.4% higher weekly earnings.</strong>
+                </p>
+
+                <p>
+                    <strong>2SLS</strong>
+                </p>
+
+                <p>
+                    100 × (e<sup>0.0891</sup> − 1)
+                    ≈ 9.3%
+                </p>
+
+                <p>
+                    The 2SLS estimate implies approximately
+                    <strong>9.3% higher weekly earnings</strong>
+                    for one additional year of schooling,
+                    assuming that the instrumental
+                    variable assumptions hold.
+                </p>
+
+                <p>
+                    <strong>b) Confidence interval</strong>
+                </p>
+
+                <p>
+                    95% CI = β̂ ± 1.96 × SE(β̂)
+                </p>
+
+                <p>
+                    = 0.0891 ± 1.96 × 0.0161
+                </p>
+
+                <p>
+                    = 0.0891 ± 0.03156
+                </p>
+
+                <p>
+                    <strong>
+                        95% CI = [0.0575, 0.1207]
+                    </strong>
+                </p>
+
+                <p>
+                    The OLS estimate of 0.0711 lies
+                    within this confidence interval.
+                </p>
+
+                <p>
+                    The 2SLS estimate is less precise
+                    because it relies on the variation
+                    in schooling predicted by the
+                    instruments.
+                </p>
+
+                <p>
+                    <strong>c) Comparing OLS and 2SLS</strong>
+                </p>
+
+                <p>
+                    The fact that the 2SLS estimate
+                    is larger than the OLS estimate
+                    does not establish that OLS is
+                    downward biased.
+                </p>
+
+                <p>
+                    A formal statistical test of the
+                    difference would need to account
+                    for the covariance between the two
+                    estimates because they are obtained
+                    from the same sample.
+                </p>
+
+                <p>
+                    Furthermore, the difference could
+                    reflect heterogeneous returns to
+                    education. Individuals whose schooling
+                    decisions are affected by compulsory
+                    schooling laws may experience different
+                    returns to education from the rest
+                    of the population.
+                </p>
+
+            </div></details></article>
+<article class="question"><div class="question-level">Identification <span>Advanced</span></div><h3>
+                3. What if age also affects earnings?
+            </h3><div style="grid-column:2;font-size:.9rem;color:var(--muted)">
+
+            <p>
+                Consider a simplified comparison between
+                individuals born in Q1 and Q4 of the
+                same year. Define every difference
+                as Q4 minus Q1.
+            </p>
+
+            <p>
+                Suppose that individuals born in Q4
+                complete more years of schooling than
+                individuals born in Q1.
+            </p>
+
+            <p>
+                However, individuals born in Q4 are
+                younger at the time of the census.
+                Assume that being younger reduces
+                their earnings, even when educational
+                attainment is held constant.
+                Assume that all other instrumental
+                variable assumptions hold.
+            </p>
+
+            <p>
+                <strong>a)</strong>
+                Which instrumental variable assumption
+                is violated? Explain.
+            </p>
+
+            <p>
+                <strong>b)</strong>
+                Using the ratio of the difference in
+                log earnings to the difference in
+                schooling, derive the direction of
+                the bias in the IV estimator.
+            </p>
+
+            <p>
+                <strong>c)</strong>
+                What happens to the magnitude of the
+                bias if the schooling difference is
+                reduced by half while the direct age
+                effect remains unchanged?
+            </p>
+
+            <p>
+                <strong>d)</strong>
+                Using the interactive options in
+                Table V, explain how you could
+                investigate this concern empirically.
+            </p>
+
+            </div><details><summary><span class="show-label">Show Answer</span><span class="hide-label">Hide Answer</span></summary><div class="answer" style="display:grid;gap:.75rem">
+
+                <p>
+                    <strong>a) Exclusion restriction</strong>
+                </p>
+
+                <p>
+                    The exclusion restriction requires
+                    that the instrument affects the
+                    outcome only through the endogenous
+                    explanatory variable.
+                </p>
+
+                <p>
+                    In this case, quarter of birth
+                    should affect earnings only through
+                    its effect on educational attainment.
+                </p>
+
+                <p>
+                    However, quarter of birth also
+                    affects age at the time of the
+                    census, which directly affects
+                    earnings.
+                </p>
+
+                <p>
+                    Therefore, the
+                    <strong>exclusion restriction</strong>
+                    is violated in the simplified model
+                    without age controls.
+                </p>
+
+                <p>
+                    <strong>b) Direction of the bias</strong>
+                </p>
+
+                <p>
+                    Define the following variables.
+                </p>
+
+                <p>
+                    <em>s</em> = Difference in years
+                    of schooling between Q4 and Q1.
+                </p>
+
+                <p>
+                    <em>β</em> = True constant causal
+                    return to one year of education.
+                </p>
+
+                <p>
+                    <em>d</em> = Direct effect of the
+                    age difference on the difference
+                    in log earnings.
+                </p>
+
+                <p>
+                    The observed difference in log
+                    earnings is given by
+                </p>
+
+                <p>
+                    Δln(Earnings) = βs + d
+                </p>
+
+                <p>
+                    The IV estimator is therefore
+                </p>
+
+                <p>
+                    β̂<sub>IV</sub> =
+                    Δln(Earnings) / ΔSchooling
+                </p>
+
+                <p>
+                    = (βs + d) / s
+                </p>
+
+                <p>
+                    = β + d / s
+                </p>
+
+                <p>
+                    <strong>Bias = d / s</strong>
+                </p>
+
+                <p>
+                    Since individuals born in Q4
+                    complete more schooling,
+                    <em>s</em> &gt; 0.
+                </p>
+
+                <p>
+                    Since being younger reduces
+                    earnings in this example,
+                    <em>d</em> &lt; 0.
+                </p>
+
+                <p>
+                    Consequently, the IV estimator
+                    is <strong>downward biased</strong>
+                    and underestimates the true causal
+                    return to education.
+                </p>
+
+                <p>
+                    <strong>c) Magnitude of the bias</strong>
+                </p>
+
+                <p>
+                    If the difference in schooling
+                    falls from s to s/2, the new bias
+                    becomes
+                </p>
+
+                <p>
+                    Bias = d / (s/2)
+                </p>
+
+                <p>
+                    = 2d / s
+                </p>
+
+                <p>
+                    Therefore, the magnitude of the
+                    bias <strong>doubles.</strong>
+                </p>
+
+                <p>
+                    This illustrates why a weak
+                    relationship between the instrument
+                    and schooling can make even a small
+                    violation of the exclusion restriction
+                    particularly problematic.
+                </p>
+
+                <p>
+                    <strong>d) Empirical investigation</strong>
+                </p>
+
+                <p>
+                    Using Table V, select the option
+                    "Consider differences in age" while
+                    keeping the other control option
+                    unchanged.
+                </p>
+
+                <p>
+                    Compare the 2SLS coefficient and
+                    its standard error before and after
+                    controlling for age and age squared.
+                </p>
+
+                <p>
+                    An increase in the estimated return
+                    to education would be consistent
+                    with the downward bias described
+                    above, provided that the controls
+                    adequately capture the age effect
+                    and the underlying return remains
+                    unchanged.
+                </p>
+
+                <p>
+                    However, a stable coefficient
+                    cannot establish that the exclusion
+                    restriction holds, since other
+                    channels may still exist.
+                </p>
+
+                <p>
+                    The simplified two-quarter comparison
+                    illustrates the mechanism and need
+                    not reproduce the full Table V
+                    estimate.
+                </p>
+
+            </div></details></article>
+</div></div></section>
+<section class="container sources-section" id="sources" aria-labelledby="sources-title"><div><p class="eyebrow">Go back to the source</p><h2 id="sources-title">One paper.<br>A reproducible conversation.</h2></div><div class="source-links"><p>Angrist, J. D., &amp; Krueger, A. B. (1991). Does Compulsory School Attendance Affect Schooling and Earnings? <em>The Quarterly Journal of Economics, 106</em>(4), 979–1014.</p><div class="source-buttons"><a class="button secondary" href="https://doi.org/10.2307/2937954">Original paper</a><a class="button secondary" href="https://economics.mit.edu/people/faculty/josh-angrist/angrist-data-archive">Data archive</a><a class="button secondary" href="https://github.com/felixatuzh/Replication-of-Angrist-Krueger-1991">Replication repository</a></div><p class="source-note">Reproduced estimates are research findings, not personal earnings forecasts. The study concerns historical US male birth cohorts and does not establish returns for every person or level of education.</p></div></section>
+</main><footer><div class="container footer-inner"><p>Education &amp; earnings · Empirical Methods, UZH · PS4</p><p>Loris Lassandro · Angeliki Nikopoulou · Felix Gutschmidt</p></div></footer>
+<noscript><div class="noscript">Enable JavaScript to explore the interactive table and chart. The paper summary, discussion, and practice answers remain readable.</div></noscript>
+</body></html>
